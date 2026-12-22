@@ -160,6 +160,12 @@ def run(todo, hourly, done, stamp, end):
         part = todo[i:i + CHUNK]
         try:
             got = fetch(part, hourly)
+            lost = [s for s in part if s not in got]
+            if got and lost:      # บางตัวพลาดชั่วคราว ลองอีกครั้ง
+                try:
+                    got.update(fetch(lost, hourly))
+                except Exception as e:
+                    print("ลองซ้ำไม่ได้", len(lost), "ตัว:", type(e).__name__)
         except Exception as e:
             print("โหลดกราฟไม่ได้:", type(e).__name__, e)
             got = {}
@@ -199,8 +205,9 @@ def main():
     order = sorted(q, key=lambda s: -((q[s].get("p") or 0) * (q[s].get("v") or 0)) if s != INDEX else -1e18)
 
     stamp, day, hour = close_day(now), memo.setdefault("day", {}), memo.setdefault("hour", {})
-    n = run([s for s in order if day.get(s) != stamp], False, day, stamp, end)
-    n += run([s for s in order if hour.get(s, "")[:10] < stamp], True, hour, stamp + "x", end)
+    have = {s: read(os.path.join(CHART, fname(s)), {}).keys() for s in order}
+    n = run([s for s in order if day.get(s) != stamp or "d" not in have[s]], False, day, stamp, end)
+    n += run([s for s in order if hour.get(s, "")[:10] < stamp or "h" not in have[s]], True, hour, stamp + "x", end)
     if now.weekday() < 5 and 10 <= now.hour < 17 and time.time() - memo.get("busy", 0) > 55 * 60:
         k = run(order[:BUSY], True, hour, stamp + "x", end)
         if k:

@@ -73,7 +73,7 @@ if(q.d==l[0])R.d[R.d.length-1]=b;else R.d.push(b);
 [['w',wk],['m',mk]].forEach(([k,key])=>{const y=R[k].at(-1);if(key(y[0])==key(q.d)){y[2]=Math.max(y[2],b[2]);y[3]=Math.min(y[3],b[3]);y[4]=b[4];y[5]+=add}else R[k].push([...b])});return R}
 const bars=()=>fr=='y'?group(raw.m||[],t=>t/1e4|0):raw[fr=='a'?'m':fr]||[];
 const file=s=>'data/c/'+s.replace(/[^A-Z0-9]/g,'_')+'.json';
-async function open_(s,keep){if(!by[s])return;const id=++req;if(s!=sym){sym=s;raw=null;B=[];ST.set('setSym',s)}head();$('msg').textContent=raw?'':'กำลังโหลด';if(!raw){G=null;o.clearRect(0,0,O.width,O.height);c.clearRect(0,0,C.width,C.height);$('ag').innerHTML=$('sum').textContent=$('ro').textContent=''}
+async function open_(s,keep){if(!by[s])return;const id=++req;if(s!=sym){sym=s;raw=null;B=[];ST.set('setSym',s)}head();$('msg').textContent=raw?'':'กำลังโหลด';if(!raw){G=null;o.clearRect(0,0,O.width,O.height);c.clearRect(0,0,C.width,C.height);x.clearRect(0,0,X.width,X.height);$('ag').innerHTML=$('sum').textContent=$('ro').textContent=''}
 try{const R=DEMO?by[s].bars:live(await get(file(s)),by[s]);if(id!=req)return;raw=R;frame(fr,keep)}catch(e){if(id==req&&!raw)$('msg').textContent=by[s].e?'หุ้นตัวนี้ยังไม่มีกราฟ ระบบทยอยโหลดให้ในรอบถัดไป':'โหลดกราฟไม่ได้ ตรวจอินเทอร์เน็ตแล้วกดหุ้นอีกครั้ง'}}
 function frame(k,keep){fr=k;ST.set('setFrame',k);$('fr').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==k));if(!raw)return;B=bars();const N=B.length;if(!keep){n=k=='a'||k=='y'?N:Math.min(N,innerWidth<700?70:130);end=0;foc=-1;born=performance.now()}hov=null;$('msg').textContent=N?'':'ไม่มีข้อมูลราย'+FN[k]+'ของหุ้นตัวนี้';calc();draw();kick()}
 

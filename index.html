@@ -14,7 +14,7 @@ button{cursor:pointer;touch-action:manipulation}button[aria-pressed=true]{backgr
 main{padding:12px 16px 40px}
 #side{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;background:var(--pan);border-right:4px solid var(--edge)}
 #side form{display:flex;gap:6px;padding:10px}#q{flex:1;background:var(--bg)}#close{display:none}
-#sort{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 10px 8px}#sort button{padding:4px 2px;font-size:14px}
+#sort{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 10px 8px}#sort button{padding:4px 2px;font-size:14px}
 #cnt{padding:0 12px 6px;color:var(--mut);font-size:14px}#rows{overflow:auto;flex:1;overscroll-behavior:contain}
 #rows button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bg);padding:7px 12px;content-visibility:auto;contain-intrinsic-size:auto 58px}
 #rows button:hover{background:var(--pan2)}#rows b,#rows .r{font-variant-numeric:tabular-nums}#rows .r{text-align:right}
@@ -28,6 +28,14 @@ main{padding:12px 16px 40px}
 #hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px;margin:10px 0;padding:8px;background:radial-gradient(circle at 50% 45%,#34306a,#14131f 72%);border:4px solid var(--edge)}
 .tl{display:grid;grid-template-rows:repeat(4,1fr);gap:6px}.tl button{display:grid;grid-template-rows:auto 1fr;text-align:left;padding:4px 10px;background:rgba(20,19,31,.6);font-size:14px;min-height:56px;white-space:nowrap;overflow:hidden}.tl button.act{background:var(--pan2)}.tl svg{width:100%;height:26px;display:block;overflow:visible}
 #orb{width:100%;height:290px;display:block;cursor:pointer}
+#mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px;max-width:520px}
+.gr{display:inline-block;min-width:26px;padding:0 6px;text-align:center;font-weight:700;color:#14131f;background:var(--mut);line-height:1.5}.gA{background:var(--up)}.gB{background:var(--sky)}.gC{background:var(--gold)}.gD{background:var(--dn)}
+#rows .gr{font-size:12px;min-width:20px;padding:0 4px;margin-left:6px}#gd{flex:1 1 100%;order:6;font-size:15px;color:var(--mut)}
+#hw h2{font-size:24px;line-height:1.2;margin:22px 0 4px}#hw p{margin:4px 0 10px;color:var(--mut);max-width:75ch}#hw b{color:var(--ink)}#hw .up{color:var(--up)}#hw .dn{color:var(--dn)}
+#wk{display:flex;gap:6px;margin-top:12px}.acc{background:var(--pan);padding:12px 14px;margin:10px 0}.acc p{margin:0 0 8px!important}.br{display:grid;grid-template-columns:118px 1fr 52px;gap:8px;align-items:center;font-size:15px}.br i{display:block;height:14px;background:var(--sky)}.br+.br i{background:#6f6b95}.br>b{text-align:right}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:8px}.pk button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;padding:10px 12px}.pk .s{font-size:19px;font-weight:700}.pk .o{text-align:right;font-weight:700;font-size:19px}.pk small{color:var(--mut);font-size:14px}.pk small.f{grid-column:1/-1}
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:8px}.th section{background:var(--pan);padding:10px 12px}.th h3{font-size:17px;margin:0}.th section>small{color:var(--mut);font-size:14px}.th button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;width:100%;text-align:left;border:0;border-top:1px solid var(--bg);padding:6px 0;align-items:center}.th button small{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--bg);padding:2px 8px;font-size:14px}
 #msg{position:absolute;inset:42% 16px auto;text-align:center;pointer-events:none}
 #ro{min-height:24px;margin:6px 0;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
 #sum{font-size:19px;font-weight:600;margin:14px 0 8px}#ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
@@ -37,17 +45,19 @@ main{padding:12px 16px 40px}
 </style></head><body>
 <div id="app">
 <aside id="side" aria-label="รายชื่อหุ้น"><form><input id="q" type="search" placeholder="ค้นหาชื่อย่อหรือชื่อบริษัท" aria-label="ค้นหาหุ้น" autocomplete="off"><button type="button" id="close">ปิด</button></form>
-<div id="sort"><button data-s="val">มูลค่า</button><button data-s="up">ขึ้น</button><button data-s="dn">ลง</button><button data-s="az">ก-ฮ</button><button data-s="star">★</button></div><div id="cnt"></div><div id="rows"></div></aside>
+<div id="sort"><button data-s="val">มูลค่า</button><button data-s="up">ขึ้น</button><button data-s="dn">ลง</button><button data-s="gr">เกรด</button><button data-s="az">ก-ฮ</button><button data-s="star">★</button></div><div id="cnt"></div><div id="rows"></div></aside>
 <main><div id="demo" hidden>ตัวอย่างหน้าตา ชื่อหุ้นและราคาทั้งหมดเป็นข้อมูลสมมติ</div>
 <p id="brand">Dashboard สรุป SET ของ แป๋ง</p>
-<div class="head"><h1 id="sy">…</h1><span id="pr"></span><button id="star" aria-label="ติดตามหุ้นนี้" aria-pressed="false">☆</button><div class="nav"><button id="prev" aria-label="หุ้นก่อนหน้า">◀</button><button id="next" aria-label="หุ้นถัดไป">▶</button><button id="pick">เลือกหุ้น</button></div><span id="nm"></span></div>
+<div id="mode"><button data-m="ch" aria-pressed="true">กราฟ</button><button data-m="hw" aria-pressed="false">การบ้าน</button></div>
+<div id="hw" hidden></div><div id="cv">
+<div class="head"><h1 id="sy">…</h1><span id="pr"></span><button id="star" aria-label="ติดตามหุ้นนี้" aria-pressed="false">☆</button><div class="nav"><button id="prev" aria-label="หุ้นก่อนหน้า">◀</button><button id="next" aria-label="หุ้นถัดไป">▶</button><button id="pick">เลือกหุ้น</button></div><span id="nm"></span><span id="gd"></span></div>
 <div id="hero"><div class="tl" id="t0"></div><canvas id="orb" role="img" aria-label="ผู้ช่วยแปดตัวโคจรรอบหุ้นที่เลือก กดที่ตัวเลขเพื่อดูจุดบนกราฟ"></canvas><div class="tl" id="t1"></div></div>
 <div class="row" id="fr"><button data-f="h">ชม.</button><button data-f="d">วัน</button><button data-f="w">สัปดาห์</button><button data-f="m">เดือน</button><button data-f="y">ปี</button><button data-f="a">ทั้งหมด</button></div>
 <div id="box"><canvas id="ch" role="img" aria-label="กราฟแท่งเทียน"></canvas><canvas id="fx"></canvas><div id="msg">กำลังโหลด</div></div>
 <div id="ro"></div>
 <div class="row" id="tg"><button data-t="orb">ลูกกลม</button><button data-t="auto">ผู้ช่วยชี้จุด</button><button data-t="tl">เส้นเทรนด์</button><button data-t="fib">Fibonacci</button><button data-t="vp">Volume Profile</button><button data-t="ema">EMA 20/50</button><button data-t="bb">Bollinger</button><button data-t="log">สเกล log</button></div>
-<div id="sum"></div><div id="ag"></div>
-<p id="foot"><span id="upd"></span> ผู้ช่วยทั้งแปดเป็นสูตรคำนวณจากราคาและวอลุ่ม ไม่ใช่ AI และไม่ใช่คำแนะนำซื้อขาย</p></main></div>
+<div id="sum"></div><div id="ag"></div></div>
+<p id="foot"><span id="upd"></span> ผู้ช่วยทั้งแปดเป็นสูตรคำนวณจากราคาและวอลุ่ม ไม่ใช่ AI และเกรดคิดจากงบใน Yahoo ซึ่งอาจผิดหรือเก่าได้ ไม่ได้ดูข่าว ไม่ใช่คำแนะนำซื้อขาย</p></main></div>
 <script>
 {
 const DEMO=/*DEMO*/false,$=i=>document.getElementById(i),mem={};
@@ -81,11 +91,12 @@ function frame(k,keep){fr=k;ST.set('setFrame',k);$('fr').querySelectorAll('butto
 
 /* ---------- รายชื่อ ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,k=>'&#'+k.charCodeAt(0)+';');
-function list(){const q=$('q').value.trim().toUpperCase(),val=s=>(s.p||0)*(s.v||0),S={val:(a,b)=>val(b)-val(a),up:(a,b)=>(b.g??-1e9)-(a.g??-1e9),dn:(a,b)=>(a.g??1e9)-(b.g??1e9),az:(a,b)=>a.s<b.s?-1:1};
+function list(){const q=$('q').value.trim().toUpperCase(),val=s=>(s.p||0)*(s.v||0),S={val:(a,b)=>val(b)-val(a),up:(a,b)=>(b.g??-1e9)-(a.g??-1e9),dn:(a,b)=>(a.g??1e9)-(b.g??1e9),gr:(a,b)=>(GR[b.s]?.[0]??-1)-(GR[a.s]?.[0]??-1),az:(a,b)=>a.s<b.s?-1:1};
 shown=L.filter(s=>(sort!='star'||star.includes(s.s))&&(!q||s.s.includes(q)||s.n.toUpperCase().includes(q))).sort(S[sort]||S.val);if(q)shown.sort((a,b)=>b.s.startsWith(q)-a.s.startsWith(q));
 $('sort').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==sort));$('cnt').textContent=shown.length?`${shown.length} จาก ${L.length} ตัว`:sort=='star'?'ยังไม่มีหุ้นที่ติดดาว กด ☆ ข้างชื่อหุ้นเพื่อเพิ่ม':'ไม่พบหุ้นที่ค้นหา';
-$('rows').innerHTML=shown.map(s=>`<button data-k="${esc(s.s)}" aria-pressed="${s.s==sym}"><b>${esc(s.s)}</b><b class="r">${f(s.p)}</b><small>${esc(s.n)}</small><small class="r ${cls(s.g)}">${pct(s.g)}</small></button>`).join('')}
-function head(){const s=by[sym];$('sy').textContent=s.s;$('nm').textContent=s.n;$('pr').textContent=f(s.p)+'  '+pct(s.g);$('pr').className=cls(s.g);const o=star.includes(sym);$('star').textContent=o?'★':'☆';$('star').setAttribute('aria-pressed',o);$('rows').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==sym))}
+$('rows').innerHTML=shown.map(s=>`<button data-k="${esc(s.s)}" aria-pressed="${s.s==sym}"><b>${esc(s.s)}${bad(s.s)}</b><b class="r">${f(s.p)}</b><small>${esc(s.n)}</small><small class="r ${cls(s.g)}">${pct(s.g)}</small></button>`).join('')}
+let H=null,GR={},hk='day';const bad=s=>GR[s]?`<span class="gr g${GR[s][1]}">${GR[s][1]}</span>`:'';
+function head(){const s=by[sym],g=GR[sym];$('gd').innerHTML=g?(g[0]==null?'<span class="gr">–</span> ข้อมูลงบไม่พอให้เกรด':`<span class="gr g${g[1]}">${g[1]}</span> <b style="color:var(--ink)">${g[0]} คะแนน</b> `+['คุณภาพกิจการ','การเติบโต','มูลค่า','ฐานะการเงิน','ปันผล','เทรนด์'].map((t,i)=>`${t} ${g[2][i]??'–'}/${[25,20,20,15,10,10][i]}`).join(' · '))+`<br>${[['ROE',g[4][0],'%'],['กำไรสุทธิ',g[4][1],'%'],['รายได้โต',g[4][2],'%'],['กำไรโต',g[4][3],'%'],['P/E',g[5]?'ขาดทุน':g[4][4],''],['P/B',g[4][5],''],['D/E',g[4][6]==null?null:g[4][6]/100,' เท่า'],['ปันผล',g[4][7],'%']].filter(v=>v[1]!=null).map(v=>`${v[0]} <b style="color:var(--ink)">${v[1]=='ขาดทุน'?v[1]:f(v[1],1)+v[2]}</b>`).join(' · ')}${g[3]?' · ซื้อขายน้อย เฉลี่ยไม่ถึงวันละ 5 ล้านบาท':''}`:'';$('sy').textContent=s.s;$('nm').textContent=s.n;$('pr').textContent=f(s.p)+'  '+pct(s.g);$('pr').className=cls(s.g);const o=star.includes(sym);$('star').textContent=o?'★':'☆';$('star').setAttribute('aria-pressed',o);$('rows').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==sym))}
 const step=d=>{const i=shown.findIndex(s=>s.s==sym);if(shown.length)open_(shown[(i+d+shown.length)%shown.length].s)};
 
 /* ---------- คำนวณ ---------- */
@@ -199,9 +210,29 @@ $('sort').onclick=e=>{const k=e.target.dataset.s;if(k){sort=k;list();$('rows').s
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('star').onclick=()=>{star=ST.get('star',star);star=star.includes(sym)?star.filter(s=>s!=sym):[...star,sym];ST.set('star',star);head();if(sort=='star')list()};
 const ro=new ResizeObserver(()=>{draw();kick()});ro.observe($('box'));
 
+/* ---------- การบ้าน ---------- */
+const dt=t=>`${t%100} ${MO[(t/100|0)%100-1]} ${t/1e4|0}`,sg=v=>`<span class="${cls(v)}">${pct(v)}</span>`;
+function hwDraw(){const h=H?.[hk],w=hk=='week';let o=`<div id="wk"><button data-h="day" aria-pressed="${!w}">พรุ่งนี้</button><button data-h="week" aria-pressed="${w}">สัปดาห์หน้า</button></div>`;
+if(!h)o+=`<h2>${w?'หุ้นที่มีโอกาสเขียวสัปดาห์หน้า':'การบ้านพรุ่งนี้'}</h2><p>${w?'ออกทุกวันอาทิตย์ราว 18:07 น.':'ออกทุกเย็นวันทำการหลัง 17:25 น.'}</p>`;
+else{const t=h.test,d=t.hit-t.base,mx=Math.max(t.hit,t.base,1),v=h.live;
+o+=`<h2>${w?'หุ้นที่มีโอกาสเขียวสัปดาห์หน้า':'หุ้นที่มีโอกาสเขียววันทำการถัดไป'}</h2><p>คิดจากราคาปิด ${dt(h.base)} เรียงจากโอกาสมากไปน้อย กดเพื่อดูกราฟ</p>
+<div class="acc"><p><b>สูตรนี้แม่นแค่ไหน</b> ${d>=3?'ช่วยได้บ้าง แต่ยังพลาดบ่อย':d>0?'ดีกว่าเลือกมั่วเพียงเล็กน้อย':'ช่วงทดสอบไม่ได้ดีไปกว่าเลือกมั่ว อย่าเชื่อรายชื่อนี้มาก'} ทดสอบกับ ${t.days} วันล่าสุดที่สูตรไม่เคยเห็น</p>
+<div class="br"><span>10 ตัวที่คัด</span><i style="width:${t.hit/mx*100}%"></i><b>${f(t.hit,0)}%</b></div><div class="br"><span>หุ้นทั่วไป</span><i style="width:${t.base/mx*100}%"></i><b>${f(t.base,0)}%</b></div>
+<p style="margin:8px 0 0!important">คือสัดส่วนที่ปิดเขียวจริง ผลตอบแทนเฉลี่ยต่อ${w?'สัปดาห์':'วัน'} ${sg(t.ret)} เทียบหุ้นทั่วไป ${sg(t.bret)} ยังไม่หักค่าคอม</p></div>
+<div class="pk">${h.picks.map(p=>`<button data-k="${esc(p.s)}"><span class="s">${esc(p.s)} ${bad(p.s)}</span><span class="o">${p.pr}%</span><small>ปิด ${f(p.p)}</small><small style="text-align:right">โอกาสเขียว</small><small class="f">${p.why.map(esc).join(' · ')}</small><small class="f">แนวรับ ${f(p.lo)} แนวต้าน ${f(p.hi)}</small></button>`).join('')}</div>`;
+if(v){const L_=Object.entries(v.last.r).sort((a,b)=>b[1]-a[1]);o+=`<h2>ผลจริงที่ผ่านมา</h2><p>ทำมา ${v.rounds} รอบ เขียว ${v.hit} จาก ${v.n} ตัว (${f(v.hit/v.n*100,0)}%) รอบล่าสุด ${dt(v.last.base)} ถึง ${dt(v.last.to)}</p><div class="chips">${L_.map(([s,g])=>`<span>${esc(s)} ${sg(g)}</span>`).join('')}</div>`}}
+if(H?.themes)o+=`<h2>หุ้นเด่นแต่ละธีม</h2><p>เรียงจากธีมที่แรงสุดใน 5 และ 20 วัน เลือก 3 ตัวที่เกรดดีสุดของธีมและมีสภาพคล่อง ราคาปิด ${dt(H.base)}</p><div class="th">${H.themes.map(t=>`<section><h3>${esc(t.n)}</h3><small>เฉลี่ย ${t.k} ตัว วันนี้ ${sg(t.r1)} 5 วัน ${sg(t.r5)} 20 วัน ${sg(t.r20)}</small>${t.top.map(p=>`<button data-k="${esc(p.s)}"><b>${esc(p.s)} ${bad(p.s)}</b><small>${esc(p.why)}</small><b>${f(p.p)}</b></button>`).join('')}</section>`).join('')}</div>
+<h2>เกรดคิดอย่างไร</h2><p>เต็ม 100 ตามหลักการลงทุน: คุณภาพกิจการ 25 (ROE กำไรสุทธิ) การเติบโต 20 (รายได้ กำไร) มูลค่า 20 (P/E P/B) ฐานะการเงิน 15 (หนี้ สภาพคล่อง) ปันผล 10 และเทรนด์ราคา 10 ได้ 70 ขึ้นไปเป็น A, 55 เป็น B, 40 เป็น C ต่ำกว่านั้นเป็น D ข้อที่ไม่มีข้อมูลจะไม่นำมาคิด หุ้นการเงินไม่คิดข้อหนี้ หุ้นที่งบไม่พอได้ – เกรดบอกคุณภาพระยะยาว ไม่ได้บอกว่าพรุ่งนี้จะขึ้น</p>`;
+$('hw').innerHTML=o}
+function mode(m){$('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));$('hw').hidden=m!='hw';$('cv').hidden=m=='hw';scrollTo(0,0)}
+$('mode').onclick=e=>{const m=e.target.dataset.m;if(m){if(m=='hw')hwDraw();mode(m)}};
+$('hw').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.h){hk=b.dataset.h;hwDraw()}else if(by[b.dataset.k]){mode('ch');open_(b.dataset.k)}};
+function demoHw(){const r=rng(9),S=L.map(s=>s.s);S.forEach(s=>{const p=[25,20,20,15,10,10].map(m=>Math.round(m*(.2+r()*.75))),t=p.reduce((a,b)=>a+b);GR[s]=[t,t>=70?'A':t>=55?'B':t>=40?'C':'D',p,0,[5+r()*15,4+r()*14,r()*20-4,r()*30-8,8+r()*20,.6+r()*3,r()*150,r()*6],0]});const pk=(a,n)=>S.slice(a,a+n).map((s,i)=>({s,p:by[s].p,pr:58-i,why:['วอลุ่ม 1.8 เท่าของปกติ','ยืนเหนือ EMA 20 และ 50'],lo:by[s].p*.95,hi:by[s].p*1.06}));
+const m=(a,h)=>({base:20261222,picks:pk(a,10),test:{days:120,hit:h,base:42,ret:.2,bret:.05},live:null});return{base:20261222,g:GR,day:m(3,47),week:m(20,50),themes:['ธีมตัวอย่าง 1','ธีมตัวอย่าง 2','ธีมตัวอย่าง 3','ธีมตัวอย่าง 4'].map((n,i)=>({n,k:8,r1:.6-i*.3,r5:2.4-i,r20:5-i*2,top:S.slice(i*3,i*3+3).map(s=>({s,p:by[s].p,why:'ROE 14% · P/E 12.0 · ปันผล 3.5%'}))}))}}
+
 /* ---------- เริ่ม ---------- */
 async function start(first){try{if(DEMO){L=demoList();L.forEach((s,i)=>{let b;Object.defineProperty(s,'bars',{get:()=>b??=demoBars(i)});const d=s.bars.d,z=d.at(-1);Object.assign(s,{p:z[4],g:(z[4]/d.at(-2)[4]-1)*100,v:z[5]})})}else{const r=await get('data/list.json');L=r.stocks.map(s=>s.s=='^SET'?{...s,v:0}:s);$('upd').textContent=`อัปเดต ${r.updated||'–'} ราคาจาก Yahoo Finance ช้าราว 15 นาที`}
-by=Object.fromEntries(L.map(s=>[s.s,s]));list();if(first){const w=ST.get('setSym',null);open_(by[w]?w:shown[0].s)}else open_(sym,true)}catch(e){if(first)$('msg').textContent='โหลดรายชื่อหุ้นไม่ได้ ตรวจอินเทอร์เน็ตแล้วเปิดใหม่'}}
+by=Object.fromEntries(L.map(s=>[s.s,s]));try{H=DEMO?demoHw():await get('data/homework.json');GR=H.g||{};if(first&&H.week&&H.week.base>=(H.day?.base||0)&&[0,6].includes(new Date().getDay()))hk='week';if(!$('hw').hidden)hwDraw()}catch(e){}list();if(first){const w=ST.get('setSym',null);open_(by[w]?w:shown[0].s)}else open_(sym,true)}catch(e){if(first)$('msg').textContent='โหลดรายชื่อหุ้นไม่ได้ ตรวจอินเทอร์เน็ตแล้วเปิดใหม่'}}
 if(DEMO){$('demo').hidden=false}start(true);if(!DEMO)setInterval(()=>{if(!document.hidden)start(false)},3e5);
 document.fonts?.ready.then(()=>{if(G)draw()});
 }

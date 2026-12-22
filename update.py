@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA, SITE = os.path.join(HERE, "cache"), os.path.join(HERE, "site")
 CHART = os.path.join(DATA, "c")
 BUDGET = 9 * 60      # วินาทีที่ยอมใช้โหลดกราฟต่อรอบ
+FUND_BUDGET = 7 * 60  # วินาทีที่ยอมใช้โหลดงบต่อรอบ
 CHUNK = 40
 BUSY = 120           # จำนวนตัวที่อัปเดตรายชั่วโมงระหว่างวัน
 INDEX = "^SET"
@@ -183,6 +184,85 @@ def run(todo, hourly, done, stamp, end):
     return n
 
 
+def info(sym):
+    """งบและตัวเลขสำคัญของหุ้นหนึ่งตัว ถ้าสรุปของ Yahoo ขาด คำนวณเองจากงบ"""
+    import yfinance as yf
+    tk, i = yf.Ticker(yahoo(sym)), {}
+    try:
+        i = tk.info or {}
+    except Exception:
+        pass
+    keys = {"roe": "returnOnEquity", "npm": "profitMargins", "rg": "revenueGrowth", "eg": "earningsGrowth", "pe": "trailingPE",
+            "pb": "priceToBook", "de": "debtToEquity", "cr": "currentRatio", "eps": "trailingEps", "dps": "trailingAnnualDividendRate"}
+    d = {k: v for k, n in keys.items() if (v := num(i.get(n))) is not None}
+    if i.get("sector") == "Financial Services":
+        d["fin"] = 1
+    if "roe" not in d or "rg" not in d:
+        try:
+            for k, v in statements(tk, num(i.get("currentPrice") or i.get("regularMarketPrice"))).items():
+                d.setdefault(k, v)
+        except Exception:
+            pass
+    if d:
+        d["ok"] = 1
+    return d
+
+
+def statements(tk, price):
+    def row(df, *names):
+        for n in names:
+            if df is not None and n in df.index:
+                return [float(x) for x in df.loc[n].sort_index(ascending=False).dropna()]
+        return []
+    grow = lambda q, y: next((a[0] / a[k] - 1 for a, k in ((q, 4), (y, 1)) if len(a) > k and a[k] > 0), None)
+    q, y, b = tk.quarterly_income_stmt, tk.income_stmt, tk.balance_sheet
+    rq, ry, nq, ny = row(q, "Total Revenue"), row(y, "Total Revenue"), row(q, "Net Income"), row(y, "Net Income")
+    eq, sh, debt = row(b, "Stockholders Equity", "Common Stock Equity"), row(b, "Ordinary Shares Number", "Share Issued"), row(b, "Total Debt")
+    out = {"rg": grow(rq, ry), "eg": grow(nq, ny)}
+    if ny and ry and ry[0] > 0:
+        out["npm"] = ny[0] / ry[0]
+    if eq and eq[0] > 0:
+        out["roe"] = ny[0] / eq[0] if ny else None
+        out["de"] = debt[0] / eq[0] * 100 if debt else None
+        if sh and price:
+            out["pb"] = price * sh[0] / eq[0]
+    if ny and sh and sh[0] > 0:
+        out["eps"] = ny[0] / sh[0]
+        if price and ny[0] > 0:
+            out["pe"] = price * sh[0] / ny[0]
+    return {k: v for k, x in out.items() if (v := num(x)) is not None}
+
+
+def fundamentals(order, now):
+    """งบเปลี่ยนไม่บ่อย จึงโหลดใหม่ทุก 7 วัน ตัวที่ไม่ได้ข้อมูลลองใหม่วันถัดไป"""
+    from concurrent.futures import ThreadPoolExecutor
+    path = os.path.join(DATA, "fund.json")
+    fund, t0 = read(path, {}), time.time()
+    if now.weekday() < 5 and 10 <= now.hour < 17:
+        return fund, 0
+    old = lambda s: t0 - fund.get(s, {}).get("at", 0) > (7 if fund.get(s, {}).get("ok") else .8) * 86400
+    todo, got = [s for s in order if s != INDEX and old(s)], 0
+    with ThreadPoolExecutor(4) as pool:
+        for i in range(0, len(todo), 40):
+            if time.time() - t0 > FUND_BUDGET:
+                print("งบเหลืออีก", len(todo) - i, "ตัว รอบหน้าทำต่อ")
+                break
+            part = todo[i:i + 40]
+            new = dict(zip(part, pool.map(info, part)))
+            ok = sum(1 for d in new.values() if d)
+            if not ok:
+                print("Yahoo ไม่ส่งงบ พักไว้ก่อน")
+                break
+            for s, d in new.items():
+                if d or s not in fund:
+                    fund[s] = {**d, "at": round(t0)}
+            got += ok
+    if got:
+        write(path, fund)
+    print("งบการเงิน", sum(1 for d in fund.values() if d.get("ok")), "ตัว รอบนี้โหลด", got)
+    return fund, got
+
+
 def main():
     os.makedirs(CHART, exist_ok=True)
     os.makedirs(SITE, exist_ok=True)
@@ -232,10 +312,23 @@ def main():
     lst = {"updated": now.strftime("%d/%m/%Y %H:%M") if fresh else old.get("updated"), "stocks": stocks}
     write(os.path.join(DATA, "list.json"), lst)
     write(os.path.join(DATA, "memo.json"), memo)
+    hw_path = os.path.join(DATA, "homework.json")
+    hw = read(hw_path, {})
+    try:
+        import homework
+        charts = {s: d for s in order if s != INDEX and (d := read(os.path.join(CHART, fname(s)), {}).get("d"))}
+        hw, new = homework.build(charts, hw, now, *fundamentals(order, now))
+        if new:
+            write(hw_path, hw)
+            n += 1
+    except Exception:       # การบ้านพังต้องไม่ทำให้กราฟหยุดอัปเดต
+        import traceback
+        traceback.print_exc()
     out = os.path.join(SITE, "data")
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(CHART, os.path.join(out, "c"))
     shutil.copy(os.path.join(DATA, "list.json"), out)
+    write(os.path.join(out, "homework.json"), {k: v for k, v in read(hw_path, {}).items() if k != "log"})
     print("หุ้นทั้งตลาด", len(stocks), "ตัว มีกราฟ", sum(1 for x in stocks if "e" not in x), "ตัว รอบนี้โหลดกราฟ", n, "ชุดข้อมูล")
     if n and os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:

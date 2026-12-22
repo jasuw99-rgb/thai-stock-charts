@@ -1,0 +1,52 @@
+name: update-charts
+
+on:
+  workflow_dispatch:
+  schedule: # UTC, Bangkok = UTC+7
+    - cron: "3,18,33,48 3-9 * * 1-5" # every 15 min while the market is open
+    - cron: "25,55 10-12 * * 1-5" # full refresh after the close, with spare runs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: charts
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q yfinance
+      - uses: actions/cache/restore@v6
+        with:
+          path: cache
+          key: charts-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: charts-
+      - id: go
+        run: python update.py
+      - uses: actions/cache/save@v6
+        if: steps.go.outputs.save == 'true'
+        with:
+          path: cache
+          key: charts-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  publish:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - id: go
+        uses: actions/deploy-pages@v5

@@ -5,6 +5,7 @@ on:
   schedule: # UTC, Bangkok = UTC+7
     - cron: "3,18,33,48 3-9 * * 1-5" # every 15 min while the market is open
     - cron: "25,55 10-12 * * 1-5" # full refresh after the close, with spare runs
+    - cron: "7,37 11 * * 0" # Sunday 18:07 weekly homework
 
 permissions:
   contents: read

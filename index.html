@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>กราฟหุ้นไทยทุกตัว</title>
+<title>Dashboard สรุป SET ของ แป๋ง</title>
 <meta name="claude:search" content="หน้ากราฟแท่งเทียนหุ้นไทย เลือกหุ้นจากรายชื่อ สลับกราฟรายชั่วโมง วัน สัปดาห์ เดือน ปี และทั้งหมด มีเส้นเทรนด์ Fibonacci Volume Profile ด้านบนมีลูกกลมจุดหมุนพร้อมผู้ช่วยแปดตัวโคจรรอบและชี้จุดบนกราฟ พื้นม่วงเข้ม">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#1b1a2e">
+<meta name="apple-mobile-web-app-title" content="Dashboard สรุป SET ของ แป๋ง"><meta name="robots" content="noindex"><meta name="theme-color" content="#1b1a2e">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#1b1a2e;--pan:#28274a;--pan2:#35345f;--ink:#f4efdc;--mut:#b3aed0;--edge:#0d0c1a;--gold:#ffc94d;--up:#5fd68b;--dn:#ff7a70;--sky:#74c8f0}
@@ -19,6 +19,7 @@ main{padding:12px 16px 40px}
 #rows button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bg);padding:7px 12px;content-visibility:auto;contain-intrinsic-size:auto 58px}
 #rows button:hover{background:var(--pan2)}#rows b,#rows .r{font-variant-numeric:tabular-nums}#rows .r{text-align:right}
 #rows small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rows small.up{color:var(--up)}#rows small.dn{color:var(--dn)}#rows [aria-pressed=true] :is(small,small.up,small.dn){color:#221}
+#brand{margin:0 0 8px;font-weight:700;font-size:18px;color:var(--gold)}
 .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.head h1{font-size:32px;line-height:1.05;margin:0}
 #nm{color:var(--mut);flex:1 1 100%;order:5;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pr{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .nav{margin-left:auto;display:flex;gap:6px}#pick{display:none}
@@ -38,6 +39,7 @@ main{padding:12px 16px 40px}
 <aside id="side" aria-label="รายชื่อหุ้น"><form><input id="q" type="search" placeholder="ค้นหาชื่อย่อหรือชื่อบริษัท" aria-label="ค้นหาหุ้น" autocomplete="off"><button type="button" id="close">ปิด</button></form>
 <div id="sort"><button data-s="val">มูลค่า</button><button data-s="up">ขึ้น</button><button data-s="dn">ลง</button><button data-s="az">ก-ฮ</button><button data-s="star">★</button></div><div id="cnt"></div><div id="rows"></div></aside>
 <main><div id="demo" hidden>ตัวอย่างหน้าตา ชื่อหุ้นและราคาทั้งหมดเป็นข้อมูลสมมติ</div>
+<p id="brand">Dashboard สรุป SET ของ แป๋ง</p>
 <div class="head"><h1 id="sy">…</h1><span id="pr"></span><button id="star" aria-label="ติดตามหุ้นนี้" aria-pressed="false">☆</button><div class="nav"><button id="prev" aria-label="หุ้นก่อนหน้า">◀</button><button id="next" aria-label="หุ้นถัดไป">▶</button><button id="pick">เลือกหุ้น</button></div><span id="nm"></span></div>
 <div id="hero"><div class="tl" id="t0"></div><canvas id="orb" role="img" aria-label="ผู้ช่วยแปดตัวโคจรรอบหุ้นที่เลือก กดที่ตัวเลขเพื่อดูจุดบนกราฟ"></canvas><div class="tl" id="t1"></div></div>
 <div class="row" id="fr"><button data-f="h">ชม.</button><button data-f="d">วัน</button><button data-f="w">สัปดาห์</button><button data-f="m">เดือน</button><button data-f="y">ปี</button><button data-f="a">ทั้งหมด</button></div>

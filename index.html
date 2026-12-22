@@ -17,7 +17,7 @@ main{padding:12px 16px 40px}
 #sort{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 10px 8px}#sort button{padding:4px 2px;font-size:14px}
 #cnt{padding:0 12px 6px;color:var(--mut);font-size:14px}#rows{overflow:auto;flex:1;overscroll-behavior:contain}
 #rows button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bg);padding:7px 12px;content-visibility:auto;contain-intrinsic-size:auto 58px}
-#rows button:hover{background:var(--pan2)}#rows b,#rows .r{font-variant-numeric:tabular-nums}#rows .r{text-align:right}
+#rows button:not([aria-pressed=true]):hover{background:var(--pan2)}#rows b,#rows .r{font-variant-numeric:tabular-nums}#rows .r{text-align:right}
 #rows small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rows small.up{color:var(--up)}#rows small.dn{color:var(--dn)}#rows [aria-pressed=true] :is(small,small.up,small.dn){color:#221}
 #brand{margin:0 0 8px;font-weight:700;font-size:18px;color:var(--gold)}
 .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.head h1{font-size:32px;line-height:1.05;margin:0}

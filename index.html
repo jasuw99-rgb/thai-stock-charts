@@ -24,13 +24,13 @@ main{padding:12px 16px 40px}
 #nm{color:var(--mut);flex:1 1 100%;order:5;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pr{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .nav{margin-left:auto;display:flex;gap:6px}#pick{display:none}
 .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0}.row button{flex:none;padding:6px 14px}#fr{display:grid;grid-template-columns:repeat(6,1fr)}#fr button{padding:6px 2px}
-#box{position:relative;background:#14131f;border:4px solid var(--edge);height:min(64vh,680px);min-height:400px}#box canvas{position:absolute;inset:0;width:100%;height:100%}#fx{touch-action:pan-y;cursor:crosshair}
+#box{position:relative;background:#14131f;border:4px solid var(--edge);height:min(74vh,760px);min-height:460px}#box canvas{position:absolute;inset:0;width:100%;height:100%}#fx{touch-action:pan-y;cursor:crosshair}
 #hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px;margin:10px 0;padding:8px;background:radial-gradient(circle at 50% 45%,#34306a,#14131f 72%);border:4px solid var(--edge)}
 .tl{display:grid;grid-template-rows:repeat(4,1fr);gap:6px}.tl button{display:grid;grid-template-rows:auto 1fr;text-align:left;padding:4px 10px;background:rgba(20,19,31,.6);font-size:14px;min-height:56px;white-space:nowrap;overflow:hidden}.tl button.act{background:var(--pan2)}.tl svg{width:100%;height:26px;display:block;overflow:visible}
 #orb{width:100%;height:290px;display:block;cursor:pointer}
 #mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px;max-width:520px}
 .gr{display:inline-block;min-width:26px;padding:0 6px;text-align:center;font-weight:700;color:#14131f;background:var(--mut);line-height:1.5}.gA{background:var(--up)}.gB{background:var(--sky)}.gC{background:var(--gold)}.gD{background:var(--dn)}
-#rows .gr{font-size:12px;min-width:20px;padding:0 4px;margin-left:6px}#gd{flex:1 1 100%;order:6;font-size:15px;color:var(--mut)}
+#rows .gr{font-size:12px;min-width:20px;padding:0 4px;margin-left:6px}#rows [aria-pressed=true] .gr{outline:2px solid #14131f}#gd{flex:1 1 100%;order:6;font-size:15px;color:var(--mut)}
 #hw h2{font-size:24px;line-height:1.2;margin:22px 0 4px}#hw p{margin:4px 0 10px;color:var(--mut);max-width:75ch}#hw b{color:var(--ink)}#hw .up{color:var(--up)}#hw .dn{color:var(--dn)}
 #wk{display:flex;gap:6px;margin-top:12px}.acc{background:var(--pan);padding:12px 14px;margin:10px 0}.acc p{margin:0 0 8px!important}.br{display:grid;grid-template-columns:118px 1fr 52px;gap:8px;align-items:center;font-size:15px}.br i{display:block;height:14px;background:var(--sky)}.br+.br i{background:#6f6b95}.br>b{text-align:right}
 .pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:8px}.pk button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;padding:10px 12px}.pk .s{font-size:19px;font-weight:700}.pk .o{text-align:right;font-weight:700;font-size:19px}.pk small{color:var(--mut);font-size:14px}.pk small.f{grid-column:1/-1}
@@ -41,7 +41,7 @@ main{padding:12px 16px 40px}
 #sum{font-size:19px;font-weight:600;margin:14px 0 8px}#ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
 #ag button{display:grid;grid-template-columns:30px 1fr;gap:0 10px;text-align:left;align-items:start;padding:10px}#ag i{width:28px;height:28px;color:#14131f;font-style:normal;font-weight:700;text-align:center;line-height:28px}#ag span{color:var(--mut);font-size:15px}#ag button[aria-pressed=true]{background:var(--pan2);color:var(--ink);border-color:var(--gold)}
 #foot{color:var(--mut);font-size:14px;margin-top:16px;max-width:75ch}#foot a{color:var(--sky)}#demo{background:var(--gold);color:#221;padding:6px 12px;margin-bottom:10px;font-weight:600}
-@media(max-width:900px){#app{display:block}main{padding:10px 10px 40px}#side{position:fixed;inset:0;z-index:9;border:0;display:none}#side.on{display:flex}#close,#pick{display:block}#hero{grid-template-columns:minmax(0,1fr);margin:10px -10px;border-width:3px 0}#orb{height:236px;order:-1}.tl{grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tl button{padding:3px 6px;font-size:13px;min-height:52px}#box{height:56vh;margin:0 -10px;border-width:3px 0}}
+@media(max-width:900px){#app{display:block}main{padding:10px 10px 40px}#side{position:fixed;inset:0;z-index:9;border:0;display:none}#side.on{display:flex}#close,#pick{display:block}#hero{grid-template-columns:minmax(0,1fr);margin:10px -10px;border-width:3px 0}#orb{height:236px;order:-1}.tl{grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tl button{padding:3px 6px;font-size:13px;min-height:52px}#box{height:64vh;margin:0 -10px;border-width:3px 0}}
 </style></head><body>
 <div id="app">
 <aside id="side" aria-label="รายชื่อหุ้น"><form><input id="q" type="search" placeholder="ค้นหาชื่อย่อหรือชื่อบริษัท" aria-label="ค้นหาหุ้น" autocomplete="off"><button type="button" id="close">ปิด</button></form>
@@ -55,8 +55,8 @@ main{padding:12px 16px 40px}
 <div class="row" id="fr"><button data-f="h">ชม.</button><button data-f="d">วัน</button><button data-f="w">สัปดาห์</button><button data-f="m">เดือน</button><button data-f="y">ปี</button><button data-f="a">ทั้งหมด</button></div>
 <div id="box"><canvas id="ch" role="img" aria-label="กราฟแท่งเทียน"></canvas><canvas id="fx"></canvas><div id="msg">กำลังโหลด</div></div>
 <div id="ro"></div>
-<div class="row" id="tg"><button data-t="orb">ลูกกลม</button><button data-t="auto">ผู้ช่วยชี้จุด</button><button data-t="tl">เส้นเทรนด์</button><button data-t="fib">Fibonacci</button><button data-t="vp">Volume Profile</button><button data-t="ema">EMA 20/50</button><button data-t="bb">Bollinger</button><button data-t="log">สเกล log</button></div>
-<div id="sum"></div><div id="ag"></div></div>
+<div class="row" id="tg"><button data-t="orb">ลูกกลม</button><button data-t="auto">ผู้ช่วยชี้จุด</button><button data-t="tl">เส้นเทรนด์</button><button data-t="fib">Fibonacci</button><button data-t="vp">Volume Profile</button><button data-t="ema">EMA 20/50</button><button data-t="obv">OBV</button><button data-t="sd">ดีมานด์/ซัพพลาย</button><button data-t="ob">Order Block</button><button data-t="bb">Bollinger</button><button data-t="log">สเกล log</button></div>
+<p id="zn" style="font-size:14px;color:var(--mut);margin:0">โซนที่แสดงคือโซนใกล้ราคาที่สุดซึ่งราคายังไม่เคยปิดทะลุ OBV เหนือเส้น EMA แปลว่ามีแรงซื้อสะสม</p><div id="sum"></div><div id="ag"></div></div>
 <p id="foot"><span id="upd"></span> ผู้ช่วยทั้งแปดเป็นสูตรคำนวณจากราคาและวอลุ่ม ไม่ใช่ AI และเกรดคิดจากงบใน Yahoo ซึ่งอาจผิดหรือเก่าได้ ไม่ได้ดูข่าว ไม่ใช่คำแนะนำซื้อขาย</p></main></div>
 <script>
 {
@@ -67,7 +67,7 @@ const big=v=>v>=1e9?f(v/1e9,1)+' พันล้าน':v>=1e6?f(v/1e6,1)+' ล�
 const MO=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const FN={h:'ชั่วโมง',d:'วัน',w:'สัปดาห์',m:'เดือน',y:'ปี',a:'เดือน'};
 let L=[],by={},shown=[],sym=null,raw=null,B=[],fr=ST.get('setFrame','d'),sort='val',n=120,end=0,star=ST.get('star',[]),on=ST.get('setOn',{auto:1,tl:1,fib:0,vp:1,ema:1,bb:0,log:0}),G=null,act=0,A=[],foc=-1,hov=null,born=0,req=0;
-if(on.orb==null)on.orb=1;const still=matchMedia('(prefers-reduced-motion:reduce)').matches,C=$('ch'),X=$('fx'),c=C.getContext('2d'),x=X.getContext('2d');
+['orb','obv','sd','ob'].forEach(k=>{if(on[k]==null)on[k]=1});const still=matchMedia('(prefers-reduced-motion:reduce)').matches,C=$('ch'),X=$('fx'),c=C.getContext('2d'),x=X.getContext('2d');
 
 /* ---------- ข้อมูล ---------- */
 const demoList=()=>Array.from({length:120},(_,i)=>({s:'DEMO'+String(i+1).padStart(3,'0'),n:'บริษัทตัวอย่าง '+(i+1)}));
@@ -104,10 +104,16 @@ let I={};
 const ema=(a,k)=>{let e=null,s=0;return a.map((v,i)=>{if(i<k){s+=v;return i==k-1?e=s/k:null}return e=e+(v-e)*2/(k+1)})};
 function calc(){const p=B.map(b=>b[4]);I={e20:ema(p,20),e50:ema(p,50),bb:p.map((_,i)=>{if(i<19)return null;const a=p.slice(i-19,i+1),m=a.reduce((s,v)=>s+v)/20,d=Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/20);return[m-2*d,m+2*d]})};
 let g=0,l=0;I.rsi=p.map((v,i)=>{if(!i)return null;const d=v-p[i-1],u=Math.max(d,0),w=Math.max(-d,0);if(i<=14){g+=u/14;l+=w/14;if(i<14)return null}else{g=(g*13+u)/14;l=(l*13+w)/14}return l?100-100/(1+g/l):g?100:50});
-let t=0;I.atr=B.map((b,i)=>{const r=i?Math.max(b[2],p[i-1])-Math.min(b[3],p[i-1]):b[2]-b[3];t=i<14?t+(r-t)/(i+1):(t*13+r)/14;return i<13?null:t})}
+let ov=0;I.obv=B.map((b,i)=>i?ov+=b[4]>p[i-1]?b[5]:b[4]<p[i-1]?-b[5]:0:0);I.obm=ema(I.obv,20);let t=0;I.atr=B.map((b,i)=>{const r=i?Math.max(b[2],p[i-1])-Math.min(b[3],p[i-1]):b[2]-b[3];t=i<14?t+(r-t)/(i+1):(t*13+r)/14;return i<13?null:t})}
 function pivots(s,e){const k=Math.max(2,Math.round((e-s)/45)),H=[],W=[];for(let i=s+k;i<e-k;i++){let h=1,l=1;for(let j=i-k;j<=i+k;j++){if(B[j][2]>B[i][2]||j<i&&B[j][2]==B[i][2])h=0;if(B[j][3]<B[i][3]||j<i&&B[j][3]==B[i][3])l=0}if(h)H.push(i);if(l)W.push(i)}return[H,W]}
 /* เส้นเทรนด์: ลากผ่านจุดกลับตัวสองจุดที่ราคาปิดไม่ทะลุ แล้วเลือกเส้นที่แตะมากสุดและยาวสุด */
 function trendline(P,k,s,e,T){let best=null;const sg=k==2?1:-1;P.forEach((a,m)=>P.slice(m+1).forEach(b=>{const ya=T(B[a][k]),sl=(T(B[b][k])-ya)/(b-a),tol=(G.a1-G.a0)*.012;let touch=0;for(let i=a;i<e;i++){const y=ya+sl*(i-a);if((T(B[i][4])-y)*sg>tol)return;if(P.includes(i)&&Math.abs(T(B[i][k])-y)<tol)touch++}const sc=touch*2+(b-a)/(e-s)*2+b/e;if(!best||sc>best.sc)best={a,b,ya,sl,sc,pts:P.filter(i=>i>=a&&Math.abs(T(B[i][k])-ya-sl*(i-a))<tol)}}));return best}
+/* โซนดีมานด์/ซัพพลาย: ช่วงพักตัว 1-4 แท่งก่อนแท่งที่พุ่งหรือทิ้งแรง  Order Block: แท่งสวนทางสุดท้ายก่อนแรงวิ่งที่ทะลุจุดกลับตัวเดิม
+   ใช้ได้จนกว่าราคาปิดจะทะลุโซน เลือกเฉพาะโซนที่ใกล้ราคาปัจจุบัน */
+function zones(e){const from=Math.max(15,e-400),sd=[],ob=[],p=B[e-1][4];for(let i=from;i<e;i++){const b=B[i],a=I.atr[i-1];if(!a)continue;const body=b[4]-b[1],u=body>0;
+if(Math.abs(body)>=1.2*a&&Math.abs(body)>=.55*(b[2]-b[3])){let j=i-1;while(j>i-5&&j>0&&B[j][2]-B[j][3]<=a&&Math.abs(B[j][4]-B[j][1])<=.6*a)j--;const q=B.slice(j+1,i);if(q.length)sd.push({i:j+1,k:i,u,lo:u?Math.min(...q.map(v=>v[3])):Math.min(...q.map(v=>Math.min(v[1],v[4]))),hi:u?Math.max(...q.map(v=>Math.max(v[1],v[4]))):Math.max(...q.map(v=>v[2]))})}
+const w=B.slice(Math.max(0,i-15),i-1),top=Math.max(...w.map(v=>v[2])),bot=Math.min(...w.map(v=>v[3])),pc=B[i-1][4];if(u&&b[4]>top&&pc<=top||!u&&b[4]<bot&&pc>=bot){let j=i-1;while(j>i-9&&j>0&&(u?B[j][4]>=B[j][1]:B[j][4]<=B[j][1]))j--;if((u?B[j][4]<B[j][1]:B[j][4]>B[j][1])&&Math.abs(b[4]-(u?B[j][3]:B[j][2]))>=1.5*a)ob.push({i:j,k:i,u,lo:B[j][3],hi:B[j][2]})}}
+const pick=(Z,m)=>{Z=Z.filter(z=>{if(!(z.hi>z.lo))return false;for(let i=z.k+1;i<e;i++)if(z.u?B[i][4]<z.lo:B[i][4]>z.hi)return false;return z.u?z.lo<=p:z.hi>=p});return[true,false].flatMap(u=>{const o=[];Z.filter(z=>z.u==u).sort((a,b)=>u?b.hi-a.hi:a.lo-b.lo).forEach(z=>{if(o.length<m&&!o.some(q=>z.lo<=q.hi&&z.hi>=q.lo))o.push(z)});return o})};return{sd:pick(sd,2),ob:pick(ob,1)}}
 function profile(s,e,lo,hi){const N=44,u=Array(N).fill(0),d=Array(N).fill(0),z=(hi-lo)/N||1;for(let i=s;i<e;i++){const b=B[i],p=Math.max(0,Math.floor((b[3]-lo)/z)),q=Math.min(N-1,Math.floor((b[2]-lo)/z)),v=b[5]/(q-p+1);for(let j=p;j<=q;j++)(b[4]>=b[1]?u:d)[j]+=v}
 const t=u.map((v,i)=>v+d[i]),sum=t.reduce((a,b)=>a+b,0);if(!sum)return null;const pc=t.indexOf(Math.max(...t));let a=pc,b=pc,k=t[pc];while(k<sum*.7&&(a>0||b<N-1)){const l=a?t[a-1]:-1,h=b<N-1?t[b+1]:-1;h>=l?k+=t[++b]:k+=t[--a]}
 return{u,d,t,z,lo,poc:lo+(pc+.5)*z,val:lo+a*z,vah:lo+(b+1)*z,max:t[pc]}}
@@ -117,7 +123,7 @@ const lab=t=>fr=='h'?`${(t/1e4|0)%100} ${MO[(t/1e6|0)%100-1]} ${String(t%1e4/100
 const DAY=t=>fr=='h'?t/1e4|0:t;
 function size(){const q=devicePixelRatio||1,w=$('box').clientWidth,h=$('box').clientHeight;[C,X].forEach(k=>{k.width=w*q;k.height=h*q});c.setTransform(q,0,0,q,0,0);x.setTransform(q,0,0,q,0,0);return[w,h]}
 function draw(){const N=B.length,[w,h]=size();if(!N){G=null;$('ag').innerHTML=$('sum').textContent='';return}
-n=Math.max(Math.min(12,N),Math.min(N,n));end=Math.max(0,Math.min(N-n,end));const e=N-Math.round(end),s=Math.max(0,e-Math.round(n)),m=e-s,ax=w<600?56:70,pw=w-ax,gap=Math.min(pw*.1,60),bw=(pw-gap)/m,vh=h*.11,rh=h*.15,ph=h-vh-rh-22,XX=i=>(i-s+.5)*bw;
+n=Math.max(Math.min(12,N),Math.min(N,n));end=Math.max(0,Math.min(N-n,end));const e=N-Math.round(end),s=Math.max(0,e-Math.round(n)),m=e-s,ax=w<600?56:70,pw=w-ax,gap=Math.min(pw*.1,60),bw=(pw-gap)/m,vh=h*.11,rh=h*.14,oh_=on.obv?h*.14:0,ph=h-vh-rh-oh_-22,XX=i=>(i-s+.5)*bw;
 let hi=-1/0,lo=1/0;for(let i=s;i<e;i++){hi=Math.max(hi,B[i][2]);lo=Math.min(lo,B[i][3])}
 const T=v=>on.log?Math.log(Math.max(v,1e-6)):v,U=v=>on.log?Math.exp(v):v;let a1=T(hi),a0=T(lo),pd=(a1-a0)*.07||Math.abs(a1)*.02||.02;a1+=pd;a0-=pd;const Y=p=>8+(a1-T(p))/(a1-a0)*(ph-16);
 G={s,e,m,w,h,pw,bw,vh,rh,ph,XX,Y,a0,a1,T,U,hi,lo,IV:y=>U(a1-(y-8)/(ph-16)*(a1-a0))};
@@ -129,8 +135,11 @@ c.save();c.beginPath();c.rect(0,0,pw,ph);c.clip();
 const path=(a,k,W=1.6)=>{c.strokeStyle=k;c.lineWidth=W;c.beginPath();let o=0;for(let i=s;i<e;i++)if(a(i)!=null)o++?c.lineTo(XX(i),Y(a(i))):c.moveTo(XX(i),Y(a(i)));c.stroke()};
 G.vp=profile(s,e,lo,hi);if(on.vp&&G.vp){const v=G.vp,W=pw*.2;v.t.forEach((t,i)=>{const y1=Y(v.lo+(i+1)*v.z),y0=Y(v.lo+i*v.z),pv=v.lo+(i+.5)*v.z,inn=pv>v.val&&pv<v.vah,k=t/v.max*W,u=v.u[i]/v.max*W;c.globalAlpha=inn?.5:.22;c.fillStyle='#5fd68b';c.fillRect(pw-k,y1,u,Math.max(1,y0-y1-1));c.fillStyle='#ff7a70';c.fillRect(pw-k+u,y1,k-u,Math.max(1,y0-y1-1));c.globalAlpha=1})}
 if(on.bb){c.fillStyle='rgba(199,155,242,.09)';const p=[];for(let i=s;i<e;i++)if(I.bb[i])p.push(i);if(p.length){c.beginPath();p.forEach(i=>c.lineTo(XX(i),Y(I.bb[i][1])));p.reverse().forEach(i=>c.lineTo(XX(i),Y(Math.max(I.bb[i][0],1e-6))));c.fill()}path(i=>I.bb[i]?.[0],'#c79bf2',1);path(i=>I.bb[i]?.[1],'#c79bf2',1)}
+const Zn=on.sd||on.ob?zones(e):null,ztag=[];if(Zn){const zd=(z,k,t,d)=>{if(z.hi<U(a0)||z.lo>U(a1))return;const x0=Math.max(0,XX(z.i)-bw/2),y1=Y(z.hi),y0=Math.max(y1+2,Y(z.lo));c.globalAlpha=.17;c.fillStyle=k;c.fillRect(x0,y1,pw-x0,y0-y1);c.globalAlpha=.8;c.strokeStyle=k;c.lineWidth=1;c.setLineDash(d);c.strokeRect(x0,y1,pw-x0,y0-y1);c.setLineDash([]);c.globalAlpha=1;ztag.push([Math.max(x0+4,4),(y0+y1)/2,k,t])};
+if(on.sd)Zn.sd.forEach(z=>zd(z,z.u?'#5fd68b':'#ff7a70',z.u?'ดีมานด์':'ซัพพลาย',[]));if(on.ob)Zn.ob.forEach(z=>zd(z,z.u?'#74c8f0':'#ff9f45',z.u?'OB ซื้อ':'OB ขาย',[5,3]))}
 const cw=Math.max(1,Math.min(bw*.68,26));for(let i=s;i<e;i++){const b=B[i],k=b[4]>=b[1]?'#5fd68b':'#ff7a70',X0=XX(i);c.fillStyle=k;c.fillRect(X0-.5,Y(b[2]),1,Math.max(1,Y(b[3])-Y(b[2])));const y=Y(Math.max(b[1],b[4]));c.fillRect(X0-cw/2,y,cw,Math.max(1,Y(Math.min(b[1],b[4]))-y))}
 if(on.ema){path(i=>I.e20[i],'#ffc94d');path(i=>I.e50[i],'#74c8f0')}
+ztag.forEach(([X0,y,k,t],i)=>{const z=c.measureText(t).width,q=Math.min(X0+(i%2?z+12:0),pw-z-8);c.fillStyle='rgba(20,19,31,.8)';c.fillRect(q-2,y-8,z+6,16);c.fillStyle=k;c.fillText(t,q+1,y)});
 const tags=[];const lvl=(p,k,t,d)=>{const y=Y(p);line(0,y,pw,y,k,d);tags.push([y,k,t])};
 if(on.fib){let ih=s,il=s;for(let i=s;i<e;i++){if(B[i][2]>B[ih][2])ih=i;if(B[i][3]<B[il][3])il=i}const dn=ih<il;[0,.236,.382,.5,.618,.786,1].forEach(r=>lvl(dn?lo+(hi-lo)*r:hi-(hi-lo)*r,r==.618||r==.5?'#ffc94d':'#6f6b95',(r*100).toFixed(1)+'%',[]))}
 if(on.vp&&G.vp){lvl(G.vp.poc,'#ff9f45','POC',[7,4]);lvl(G.vp.vah,'#8f8ab5','VAH',[3,4]);lvl(G.vp.val,'#8f8ab5','VAL',[3,4])}
@@ -138,6 +147,7 @@ tags.sort((a,b)=>a[0]-b[0]);let py=-99;tags.forEach(([y,k,t])=>{y=Math.max(y-8,p
 c.restore();const [H,W]=pivots(s,e);G.H=H;G.W=W;G.tl=[trendline(H,2,s,e,T),trendline(W,3,s,e,T)];
 let mv=1;for(let i=s;i<e;i++)mv=Math.max(mv,B[i][5]);line(0,ph,w,ph,'#0d0c1a',[],2);for(let i=s;i<e;i++){const z=B[i][5]/mv*(vh-8);c.fillStyle=B[i][4]>=B[i][1]?'rgba(95,214,139,.6)':'rgba(255,122,112,.6)';c.fillRect(XX(i)-cw/2,ph+vh-z,cw,z)}G.vy=i=>ph+vh-B[i][5]/mv*(vh-8);
 const r0=ph+vh;line(0,r0,w,r0,'#0d0c1a',[],2);G.ry=v=>r0+6+(100-v)/100*(rh-12);[30,70].forEach(v=>{line(0,G.ry(v),pw,G.ry(v),'#45436b',[3,4]);c.fillStyle='#b3aed0';c.fillText(v,pw+6,G.ry(v))});c.strokeStyle='#ff9ecb';c.lineWidth=1.5;c.beginPath();let o=0;for(let i=s;i<e;i++)if(I.rsi[i]!=null)o++?c.lineTo(XX(i),G.ry(I.rsi[i])):c.moveTo(XX(i),G.ry(I.rsi[i]));c.stroke();c.fillStyle='#ff9ecb';c.fillText('RSI 14',6,r0+11);c.fillStyle='#b3aed0';c.fillText('วอลุ่ม',6,ph+11);
+if(on.obv){const q0=r0+rh;let a=1/0,z=-1/0;for(let i=s;i<e;i++){a=Math.min(a,I.obv[i],I.obm[i]??1/0);z=Math.max(z,I.obv[i],I.obm[i]??-1/0)}const oy=v=>q0+16+(z-v)/(z-a||1)*(oh_-22);line(0,q0,w,q0,'#0d0c1a',[],2);[[I.obv,'#8be0c8',1.6],[I.obm,'#ffc94d',1]].forEach(([A_,k,W_])=>{c.strokeStyle=k;c.lineWidth=W_;c.beginPath();let o=0;for(let i=s;i<e;i++)if(A_[i]!=null)o++?c.lineTo(XX(i),oy(A_[i])):c.moveTo(XX(i),oy(A_[i]));c.stroke()});c.fillStyle='#8be0c8';c.fillText('OBV',6,q0+10);c.fillStyle='#ffc94d';c.fillText('EMA 20',38,q0+10)}
 const lp=B[e-1][4],yl=Y(lp);line(0,yl,pw,yl,'#f4efdc',[2,4]);c.fillStyle=lp>=B[e-1][1]?'#5fd68b':'#ff7a70';c.fillRect(pw,yl-10,ax,20);c.fillStyle='#14131f';c.fillText(f(lp,dp),pw+6,yl);
 agents();read();over(performance.now())}
 
@@ -218,10 +228,10 @@ else{const t=h.test,d=t.hit-t.base,mx=Math.max(t.hit,t.base,1),v=h.live;
 o+=`<h2>${w?'หุ้นที่มีโอกาสเขียวสัปดาห์หน้า':'หุ้นที่มีโอกาสเขียววันทำการถัดไป'}</h2><p>คิดจากราคาปิด ${dt(h.base)} เรียงจากโอกาสมากไปน้อย กดเพื่อดูกราฟ</p>
 <div class="acc"><p><b>สูตรนี้แม่นแค่ไหน</b> ${d>=3?'ช่วยได้บ้าง แต่ยังพลาดบ่อย':d>0?'ดีกว่าเลือกมั่วเพียงเล็กน้อย':'ช่วงทดสอบไม่ได้ดีไปกว่าเลือกมั่ว อย่าเชื่อรายชื่อนี้มาก'} ทดสอบกับ ${t.days} วันล่าสุดที่สูตรไม่เคยเห็น</p>
 <div class="br"><span>10 ตัวที่คัด</span><i style="width:${t.hit/mx*100}%"></i><b>${f(t.hit,0)}%</b></div><div class="br"><span>หุ้นทั่วไป</span><i style="width:${t.base/mx*100}%"></i><b>${f(t.base,0)}%</b></div>
-<p style="margin:8px 0 0!important">คือสัดส่วนที่ปิดเขียวจริง ผลตอบแทนเฉลี่ยต่อ${w?'สัปดาห์':'วัน'} ${sg(t.ret)} เทียบหุ้นทั่วไป ${sg(t.bret)} ยังไม่หักค่าคอม</p></div>
+<p style="margin:8px 0 0!important">คือสัดส่วนที่ปิดเขียวจริง ผลตอบแทนเฉลี่ยต่อ${w?'สัปดาห์':'วัน'} ${sg(t.ret)} เทียบหุ้นทั่วไป ${sg(t.bret)} ยังไม่หักค่าคอมซื้อขายไปกลับ ซึ่งมักอยู่ราว 0.3%</p></div>
 <div class="pk">${h.picks.map(p=>`<button data-k="${esc(p.s)}"><span class="s">${esc(p.s)} ${bad(p.s)}</span><span class="o">${p.pr}%</span><small>ปิด ${f(p.p)}</small><small style="text-align:right">โอกาสเขียว</small><small class="f">${p.why.map(esc).join(' · ')}</small><small class="f">แนวรับ ${f(p.lo)} แนวต้าน ${f(p.hi)}</small></button>`).join('')}</div>`;
 if(v){const L_=Object.entries(v.last.r).sort((a,b)=>b[1]-a[1]);o+=`<h2>ผลจริงที่ผ่านมา</h2><p>ทำมา ${v.rounds} รอบ เขียว ${v.hit} จาก ${v.n} ตัว (${f(v.hit/v.n*100,0)}%) รอบล่าสุด ${dt(v.last.base)} ถึง ${dt(v.last.to)}</p><div class="chips">${L_.map(([s,g])=>`<span>${esc(s)} ${sg(g)}</span>`).join('')}</div>`}}
-if(H?.themes)o+=`<h2>หุ้นเด่นแต่ละธีม</h2><p>เรียงจากธีมที่แรงสุดใน 5 และ 20 วัน เลือก 3 ตัวที่เกรดดีสุดของธีมและมีสภาพคล่อง ราคาปิด ${dt(H.base)}</p><div class="th">${H.themes.map(t=>`<section><h3>${esc(t.n)}</h3><small>เฉลี่ย ${t.k} ตัว วันนี้ ${sg(t.r1)} 5 วัน ${sg(t.r5)} 20 วัน ${sg(t.r20)}</small>${t.top.map(p=>`<button data-k="${esc(p.s)}"><b>${esc(p.s)} ${bad(p.s)}</b><small>${esc(p.why)}</small><b>${f(p.p)}</b></button>`).join('')}</section>`).join('')}</div>
+if(H?.themes)o+=`<h2>หุ้นเด่นแต่ละธีม</h2><p>เรียงจากธีมที่แรงสุดใน 5 และ 20 วัน เลือกไม่เกิน 3 ตัวที่เกรดดีสุดของธีม ตัดเกรด D ออก ราคาปิด ${dt(H.base)}</p><div class="th">${H.themes.map(t=>`<section><h3>${esc(t.n)}</h3><small>เฉลี่ย ${t.k} ตัว วันนี้ ${sg(t.r1)} 5 วัน ${sg(t.r5)} 20 วัน ${sg(t.r20)}</small>${(t.top=t.top.filter(p=>'ABC'.includes(GR[p.s]?.[1]||'-'))).length?'':'<br><small>ไม่มีตัวที่เกรดถึง C</small>'}${t.top.map(p=>`<button data-k="${esc(p.s)}"><b>${esc(p.s)} ${bad(p.s)}</b><small>${esc(p.why)}</small><b>${f(p.p)}</b></button>`).join('')}</section>`).join('')}</div>
 <h2>เกรดคิดอย่างไร</h2><p>เต็ม 100 ตามหลักการลงทุน: คุณภาพกิจการ 25 (ROE กำไรสุทธิ) การเติบโต 20 (รายได้ กำไร) มูลค่า 20 (P/E P/B) ฐานะการเงิน 15 (หนี้ สภาพคล่อง) ปันผล 10 และเทรนด์ราคา 10 ได้ 70 ขึ้นไปเป็น A, 55 เป็น B, 40 เป็น C ต่ำกว่านั้นเป็น D ข้อที่ไม่มีข้อมูลจะไม่นำมาคิด หุ้นการเงินไม่คิดข้อหนี้ หุ้นที่งบไม่พอได้ – เกรดบอกคุณภาพระยะยาว ไม่ได้บอกว่าพรุ่งนี้จะขึ้น</p>`;
 $('hw').innerHTML=o}
 function mode(m){$('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));$('hw').hidden=m!='hw';$('cv').hidden=m=='hw';scrollTo(0,0)}

@@ -75,7 +75,11 @@ if __name__ == "__main__":
             sys.__stdout__.flush()
 
     with contextlib.redirect_stdout(Tee()):
-        main()
+        if os.environ.get("STUDY") == "models":
+            main()
+        else:
+            import exits
+            exits.main()
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
             fh.write("```\n" + log.getvalue() + "```\n")

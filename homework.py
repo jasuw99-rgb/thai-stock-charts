@@ -1,6 +1,6 @@
 """การบ้าน: ให้เกรดหุ้นทุกตัว คัดหุ้นเด่นรายธีม และหุ้นที่มีโอกาสเขียวในวันหรือสัปดาห์ถัดไป
 
-"โอกาสเขียว" มาจาก logistic regression ที่เรียนจากราคาย้อนหลังราว 3 ปี แล้ววัดผลกับ 120 วันล่าสุดที่ไม่ได้ใช้เรียน
+"โอกาสเขียว" มาจากโมเดลใน brain.py ที่เรียนจากราคาย้อนหลัง 10 ปี
 ตัวเลขความแม่นแสดงบนหน้าเว็บทุกครั้ง รวมถึงผลจริงของการบ้านรอบก่อนๆ
 ส่วนนี้ใช้แค่ราคาและวอลุ่ม
 เกรดใช้หลักการลงทุน: คุณภาพกิจการ การเติบโต มูลค่า ฐานะการเงิน ปันผล และเทรนด์ราคา
@@ -10,7 +10,6 @@ import datetime as dt
 import numpy as np
 import pandas as pd
 
-TEST, PICKS = 120, 10
 MIN_VALUE = 20e6     # มูลค่าซื้อขายเฉลี่ยต่อวันขั้นต่ำ (บาท) ของหุ้นที่คัด
 THEMES = {
     "AI และดาต้าเซ็นเตอร์": "DELTA HANA CCET ADVANC GULF WHA AMATA INSET ITEL SYNEX",
@@ -83,35 +82,6 @@ def fit(X, y):
         p = 1 / (1 + np.exp(-Z @ w))
         w = w - np.linalg.solve((Z * (p * (1 - p))[:, None]).T @ Z + L, Z.T @ (p - y) + L @ w)
     return lambda A: 1 / (1 + np.exp(-prep(A) @ w))
-
-
-def predict(F, I, X, h):
-    """คืน (โอกาสเขียวของแต่ละตัววันล่าสุด, ผลทดสอบย้อนหลัง) เมื่อถือ h วันทำการ"""
-    c = F["c"]
-    fwd = (c.shift(-h) / c - 1).to_numpy()
-    ok = np.isfinite(X).all(-1) & (I["val"] >= MIN_VALUE).to_numpy() & (c >= 1).to_numpy()
-    T = len(c)
-    known = ok & np.isfinite(fwd)
-    cut = T - h - TEST
-    tr = known.copy()
-    tr[max(0, cut - h):] = False
-    f, hit, base, ret, bret = fit(X[tr], (fwd[tr] > 0).astype(float)), [], [], [], []
-    for i in range(cut, T - h):
-        j = np.flatnonzero(known[i])
-        if len(j) < 3 * PICKS:
-            continue
-        top = j[np.argsort(-f(X[i, j]))[:PICKS]]
-        hit.append((fwd[i, top] > 0).mean())
-        base.append((fwd[i, j] > 0).mean())
-        ret.append(fwd[i, top].mean())
-        bret.append(fwd[i, j].mean())
-    if len(hit) < 30:
-        raise ValueError(f"ข้อมูลไม่พอทดสอบย้อนหลัง ได้ {len(hit)} วัน")
-    pc = lambda a: round(float(np.mean(a)) * 100, 2)
-    test = {"days": len(hit), "hit": pc(hit), "base": pc(base), "ret": pc(ret), "bret": pc(bret)}
-    f = fit(X[known], (fwd[known] > 0).astype(float))
-    j = np.flatnonzero(ok[-1])
-    return dict(zip(c.columns[j], f(X[-1, j]))), test
 
 
 PARTS = [25, 20, 20, 15, 10, 10]     # คุณภาพ เติบโต มูลค่า ฐานะการเงิน ปันผล เทรนด์
@@ -213,46 +183,52 @@ def settle(log, F):
         e["to"] = int(days[i + e["h"]])
 
 
-def record(log, h):
-    done = [e for e in log if e["h"] == h and e.get("r")]
+def record(log, kind):
+    done = [e for e in log if e.get("kind", "day" if e["h"] == 1 else "week") == kind and e.get("r")]
     if not done:
         return None
     x = [v for e in done for v in e["r"].values()]
     return {"rounds": len(done), "n": len(x), "hit": sum(v > 0 for v in x), "last": {k: done[-1][k] for k in ("base", "to", "r")}}
 
 
-def build(charts, old, now, fund, fund_new=False):
-    """คืน (ข้อมูลการบ้าน, มีของใหม่ไหม)"""
+KINDS = {"day": dict(h=1, k=5), "morn": dict(h=1, k=5, morning=True), "week": dict(h=5, k=10, sharp=3)}
+
+
+def build(charts, old, now, fund, fund_new=False, deep=None):
+    """คืน (ข้อมูลการบ้าน, มีของใหม่ไหม) deep = ฟังก์ชันที่คืนราคาย้อนหลัง 10 ปีพร้อมฟีเจอร์"""
     F = frames(charts)
-    base = int(F["c"].index[-1])
-    today = int(now.strftime("%Y%m%d"))
-    closed = base < today or now.hour >= 17
-    log, sunday = old.setdefault("log", []), now.weekday() == 6
-    want = [("day", 1, closed), ("week", 5, sunday)]
-    todo = [(k, h) for k, h, ok in want if ok and old.get(k, {}).get("base") != base]
-    if not todo and not (fund_new and "base" in old):
+    base, today = int(F["c"].index[-1]), int(now.strftime("%Y%m%d"))
+    log = old.setdefault("log", [])
+    due = {"day": base < today or now.hour >= 17, "week": now.weekday() == 6, "morn": now.weekday() < 5 and base < today and 5 <= now.hour < 10}
+    todo = [k for k in ("day", "week", "morn") if due[k] and (old.get(k, {}).get("base") != base or old[k].get("v") != 2)]
+    if not todo and not (fund_new and "base" in old) and old.get("base") == base:
         return old, False
     I = indicators(F)
     G = grades(F, I, fund)
-    if not todo:      # งบมาใหม่ ปรับแค่เกรดกับหุ้นเด่น รายชื่อที่ทายไว้ไม่เปลี่ยน
-        old["themes"], old["g"], old["base"] = themes(F, I, G), G, base
-        return old, True
-    X = features(F, I)
     settle(log, F)
-    low, high = F["l"].iloc[-10:].min(), F["h"].iloc[-20:].max()
-    for k, h in [("day", 1), ("week", 5)]:
-        P, test = predict(F, I, X, h)
-        print("ทดสอบย้อนหลัง", k, test)
-        if (k, h) not in todo:
-            continue
-        top = sorted(P, key=lambda s: -P[s])[:PICKS]
-        old[k] = {"base": base, "test": test, "picks": [{"s": s, "p": float(F["c"][s].iloc[-1]), "pr": round(float(P[s]) * 100), "why": why(s, F, I),
-                                                         "lo": float(low[s]), "hi": float(high[s])} for s in top]}
-        log.append({"base": base, "h": h, "syms": top})
     old["themes"], old["g"], old["base"] = themes(F, I, G), G, base
-    old["log"] = log[-80:]
-    for k, h in (("day", 1), ("week", 5)):
+    low, high = F["l"].iloc[-10:].min(), F["h"].iloc[-20:].max()
+    try:
+        D = deep() if todo and deep else None
+        if D is not None and int(D["F"]["c"].index[-1]) != base:
+            raise RuntimeError(f"ราคาย้อนหลังจบที่ {D['F']['c'].index[-1]} แต่กราฟจบที่ {base}")
+    except Exception as e:      # เกรดกับธีมยังอัปเดตได้ รายชื่อหุ้นเขียวลองใหม่รอบหน้า
+        print("ยังคัดหุ้นเขียวไม่ได้:", type(e).__name__, e)
+        D = None
+    if D is not None:
+        import brain
+        for k in todo:
+            o = KINDS[k]
+            top, conf, test = brain.choose(D, **o)
+            print(k, "มั่นใจสูง" if conf else "ปกติ", [s for s, _ in top], test)
+            old[k] = {"v": 2, "base": base, "conf": conf, "test": test,
+                      "picks": [{"s": s, "p": float(F["c"][s].iloc[-1]), "pr": round(p * 100), "why": why(s, F, I), "lo": float(low[s]), "hi": float(high[s])}
+                                for s, p in top if s in F["c"] and np.isfinite(F["c"][s].iloc[-1])]}
+            log[:] = [e for e in log if (e["base"], e.get("kind", "day" if e["h"] == 1 else "week")) != (base, k)]
+            log.append({"base": base, "h": o["h"], "kind": k, "syms": [s for s, _ in top]})
+            old["at"] = now.strftime("%d/%m/%Y %H:%M")
+    old["log"] = log[-150:]
+    for k in KINDS:
         if k in old:
-            old[k]["live"] = record(old["log"], h)
-    old["at"] = now.strftime("%d/%m/%Y %H:%M")
+            old[k]["live"] = record(old["log"], k)
     return old, True

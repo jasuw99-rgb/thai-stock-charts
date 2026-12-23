@@ -317,7 +317,7 @@ def main():
     try:
         import homework
         charts = {s: d for s in order if s != INDEX and (d := read(os.path.join(CHART, fname(s)), {}).get("d"))}
-        hw, new = homework.build(charts, hw, now, *fundamentals(order, now))
+        hw, new = homework.build(charts, hw, now, *fundamentals(order, now), deep=lambda: __import__("brain").prepare(now))
         if new:
             write(hw_path, hw)
             n += 1

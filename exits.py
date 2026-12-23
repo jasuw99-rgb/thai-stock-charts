@@ -11,21 +11,23 @@ import brain as B
 COST = .003
 
 
-def outcome(F, tp, sl, n):
-    """กำไรสุทธิของการซื้อราคาเปิดวันถัดไปของทุกหุ้นทุกวัน"""
+def outcome(F, tp, sl, n, strict=False, entry="open"):
+    """กำไรสุทธิของการซื้อวันถัดไปของทุกหุ้นทุกวัน strict = ราคาต้องทะลุเป้าไปหนึ่งช่องถึงนับว่าขายได้ (แค่แตะอาจต่อคิวไม่ทัน)"""
     o, h, l, c = (F[k].to_numpy(np.float64) for k in "ohlc")
     c = F["c"].ffill().to_numpy(np.float64)
     T, N = c.shape
     up = lambda a, k: np.concatenate([a[k:], np.full((k, N), np.nan)])
-    e = up(o, 1)
+    late = entry == "close"
+    e = up(F["c"].to_numpy(np.float64) if late else o, 1)
     t = B.tick(np.nan_to_num(e, nan=1.))
     goal = np.ceil(np.round(e * (1 + tp) / t, 6)) * t      # ราคาขายต้องลงช่องราคาจริง
     stop = np.floor(np.round(e * (1 - sl) / t, 6)) * t if sl else np.zeros_like(e)
+    need = goal + t if strict else goal
     out = np.full((T, N), np.nan)
     live = np.isfinite(e)
-    for k in range(1, n + 1):
+    for k in range(2 if late else 1, n + 1):
         O, Hi, Lo = up(o, k), up(h, k), up(l, k)
-        for hit, px in ((O <= stop, O), (O >= goal, O), (Lo <= stop, stop), (Hi >= goal, goal)):
+        for hit, px in ((O <= stop, O), (O >= need, O), (Lo <= stop, stop), (Hi >= need, goal)):
             x = live & hit & (k > 1 if px is O else True)
             out[x] = px[x] / e[x] - 1
             live &= ~x
@@ -97,4 +99,50 @@ def main(D=None):
             line("P " + name(y, s), r)
             line("E " + name(y, s), ex(y, s))
             line("E " + name(y, None), ex(y, None))
+    print(f"done {time.time() - t0:.0f}s")
+
+
+def doubt(D=None):
+    """จับผิดผลที่ดูดีเกินไป: เงื่อนไขขายเข้มขึ้น ซื้อราคาปิดแทนราคาเปิด รวมช่วงโควิด และแยกดูรายปี"""
+    t0 = time.time()
+    if D is None:
+        D = B.setup(*B.load())
+    F, X = D["F"], D["X"]
+    c, T = F["c"], len(F["c"])
+    ok, cut, month = D["ok"] & np.isfinite(c.to_numpy()), T - B.EXAM, [int(d) // 100 for d in c.index]
+    year, lo = np.array([int(d) // 10000 for d in c.index]), B.WARM
+    every = {i: np.flatnonzero(ok[i]) for i in range(lo, T) if ok[i].sum() > 30}
+    print(f"practice from {c.index[lo]} exam from {c.index[cut]}")
+    rules = [(.01, 0, 10), (.02, 0, 20), (.02, .10, 20), (.03, .10, 20), (.05, .10, 20)]
+    P = {}
+    for q in (rules[0], rules[1], rules[3]):
+        for st in (False, True):
+            P[q, st] = B.forward(X, outcome(F, *q, strict=st), ok, q[2] + 1, "tree")
+    lab = lambda q: "TP%g SL%g N%d" % (q[0] * 100, q[1] * 100, q[2])
+    k0, v0 = B.picks(P[rules[0], False], 5, .8), [int(d) for d in c.index]
+    pr, tk = c.to_numpy(), B.tick(np.nan_to_num(c.to_numpy(), nan=1.)) / c.to_numpy()
+    atr = D["I"]["atr"].to_numpy()
+    f = lambda a, z: float(np.nanmedian(np.concatenate([a[i, z[i]] for i in z])))
+    print(f"suspect picks: median price {f(pr, k0):.2f} tick {f(tk, k0) * 100:.2f}% atr {f(atr, k0) * 100:.1f}% | all: price {f(pr, every):.2f} tick {f(tk, every) * 100:.2f}% atr {f(atr, every) * 100:.1f}%")
+    print("suspect days per year", {int(y): sum(1 for i in k0 if year[i] == y) for y in np.unique(year[lo:])})
+    for q in rules:
+        for st, en in ((False, "open"), (True, "open"), (True, "close")):
+            y = outcome(F, *q, strict=st, entry=en)
+            tag = f"{lab(q)} {'through' if st else 'touch'} buy@{en}"
+            print("==", tag)
+            line("P all stocks", stat(every, y, lo, cut - q[2] - 1, month))
+            line("E all stocks", stat(every, y, cut, T, month))
+            for (mq, ms), p in P.items():
+                if ms != st:
+                    continue
+                for g in (0, .6, .8):
+                    z = B.picks(p, 5, g)
+                    line(f"P model[{lab(mq)}] gate{g}", stat(z, y, lo, cut - q[2] - 1, month))
+                    line(f"E model[{lab(mq)}] gate{g}", stat(z, y, cut, T, month))
+            if st:
+                z = B.picks(P[rules[1], True], 5, 0)
+                for a in np.unique(year[lo:]):
+                    ii = np.flatnonzero(year == a)
+                    line(f"  {a} model[{lab(rules[1])}] gate0", stat(z, y, max(lo, ii[0]), ii[-1] + 1, month))
+                    line(f"  {a} all stocks", stat(every, y, max(lo, ii[0]), ii[-1] + 1, month))
     print(f"done {time.time() - t0:.0f}s")

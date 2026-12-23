@@ -79,7 +79,7 @@ if __name__ == "__main__":
             main()
         else:
             import exits
-            exits.main()
+            exits.main() if os.environ.get("STUDY") == "exits" else exits.doubt()
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
             fh.write("```\n" + log.getvalue() + "```\n")

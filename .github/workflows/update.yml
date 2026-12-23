@@ -6,6 +6,8 @@ on:
     - cron: "3,18,33,48 3-9 * * 1-5" # every 15 min while the market is open
     - cron: "25,55 10-12 * * 1-5" # full refresh after the close, with spare runs
     - cron: "7,37 11 * * 0" # Sunday 18:07 weekly homework
+    - cron: "41 1 * * 1-5" # 08:41 morning update after the US close
+    - cron: "11 2 * * 1-5" # 09:11 spare morning run
 
 permissions:
   contents: read
@@ -23,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install -q yfinance
+      - run: pip install -q yfinance scikit-learn
       - uses: actions/cache/restore@v6
         with:
           path: cache

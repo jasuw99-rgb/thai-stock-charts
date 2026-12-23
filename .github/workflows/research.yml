@@ -1,0 +1,24 @@
+name: research
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q yfinance scikit-learn
+      - uses: actions/cache/restore@v6
+        with:
+          path: cache
+          key: charts-none
+          restore-keys: charts-
+      - run: python research.py
